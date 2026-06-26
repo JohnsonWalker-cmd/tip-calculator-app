@@ -1,6 +1,7 @@
 
 import Button from './Button'
 import Person from '../assets/images/icon-person.svg'
+import Input from './Input'
 import { useState } from 'react'
 
 export default function Main(){
@@ -58,7 +59,7 @@ export default function Main(){
                 <h2 className="font-display text-grey-500 text-md mb-2">Bill</h2>
                 <form className="relative mb-4">
                     <span className="absolute left-2 top-2 text-grey-400 text-xl">$</span>
-                    <input
+                    <Input
                         type="text"
                         name='bill'
                         value={bill}
@@ -74,7 +75,7 @@ export default function Main(){
                     <Button  onClick={() => handleTipClick(15)} isSelected={selectedTip === 15}>15%</Button>
                     <Button  onClick={() => handleTipClick(25)} isSelected={selectedTip === 25}>25%</Button>
                     <Button  onClick={() => handleTipClick(50)} isSelected={selectedTip === 50}>50%</Button>
-                    <input
+                    <Input
                     type='text'
                     placeholder='Custom'
                     value={custom}
@@ -95,7 +96,7 @@ export default function Main(){
                         src={Person}
                         className='absolute top-5 bottom-1/2 left-2'
                         />
-                        <input
+                        <Input
                         type='text'
                         name='person'
                         value={people}

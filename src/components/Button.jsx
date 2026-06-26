@@ -7,11 +7,11 @@ export default function Button({children , variant = 'default' , onClick , isSel
     }
     return (
         <button
-        type="button"
-        onClick={onClick}
-        className={`rounded-md px-6 py-3  font-display  active:text-grey-500 ${styles[variant]}`}
+            type="button"
+            onClick={onClick}
+            className={`rounded-md px-6 py-3  font-display  active:text-grey-500 ${styles[variant]}`}
         >
-        {children}
+            {children}
         </button>
     )
 }
