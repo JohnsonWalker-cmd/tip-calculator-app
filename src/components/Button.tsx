@@ -1,9 +1,11 @@
-export default function Button({children , variant = 'default' , onClick , isSelected = false}){
+import type  { ButtonProps} from "../types.ts"
+
+export default function Button({children , variant = 'default' , onClick , isSelected = false}:  ButtonProps){
     const styles = {
         default :  isSelected 
         ? 'bg-green-400 text-grey-900'
         : "bg-green-900 text-white hover:bg-green-400 hover:text-grey-200",
-        custom : "bg-grey-50 text-grey-500 hover-grey-200"
+        custom : "bg-grey-50 text-grey-500 hover:bg-grey-200"
     }
     return (
         <button

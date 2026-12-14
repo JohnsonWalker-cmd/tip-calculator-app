@@ -4,14 +4,15 @@ import Person from '../assets/images/icon-person.svg'
 import Input from './Input'
 import { useState } from 'react'
 
+
 export default function Main(){
     const [ bill , setBill] = useState('')
     const [ people , setPeople] = useState('')
     const [tipPercentage , setTipPercentage] = useState(0);
-    const [selectedTip , setSelectedTip] = useState(null)
+    const [selectedTip , setSelectedTip] = useState<number | null>(null);
     const [ custom , setCustom] = useState('')
     
-    function handleTipClick(percentage){
+    function handleTipClick(percentage:number){
         setTipPercentage(percentage)
         setSelectedTip(percentage)
         setCustom('')
