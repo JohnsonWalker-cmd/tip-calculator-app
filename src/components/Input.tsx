@@ -1,4 +1,7 @@
-const Input = ({placeholder , type , name , className, onChange , value}) => {
+import type  { InputProps} from "../types.ts"
+
+
+const Input = ({placeholder , type='text' , name , className, onChange , value}: InputProps) => {
     return (
         <input
             placeholder={placeholder}
@@ -7,9 +10,7 @@ const Input = ({placeholder , type , name , className, onChange , value}) => {
             className={className}
             value={value}
             onChange={onChange}
-        >
-
-        </input>
+        />
     )
 }
 
