@@ -5,54 +5,33 @@ import Input from './Input'
 import { useState } from 'react'
 
 
+const presets = [5, 10, 15, 25, 50]
+
+function splitBill(bill: string, people: string, tipPercentage: number) {
+    const amount = parseFloat(bill)
+    const count = parseFloat(people)
+    if (!amount || !count) return { tipPerPerson: 0, totalPerPerson: 0 }
+
+    const tip = amount * (tipPercentage / 100)
+    return {
+        tipPerPerson: tipPercentage ? tip / count : 0,
+        totalPerPerson: (amount + tip) / count,
+    }
+}
+
 export default function Main(){
     const [ bill , setBill] = useState('')
     const [ people , setPeople] = useState('')
-    const [tipPercentage , setTipPercentage] = useState(0);
     const [selectedTip , setSelectedTip] = useState<number | null>(null);
     const [ custom , setCustom] = useState('')
     
     function handleTipClick(percentage:number){
-        setTipPercentage(percentage)
         setSelectedTip(percentage)
         setCustom('')
     }
 
-    function calculateTipPerPerson(){
-        const billAmount = parseFloat(bill)
-        const numPeople = parseFloat(people)
-
-        if(!billAmount || !numPeople || !tipPercentage || numPeople === 0){
-            return 0
-        }
-
-        const tipAmount = billAmount * (tipPercentage / 100);
-        const tipPerPerson = tipAmount / numPeople ;
-
-        return tipPerPerson;
-    }
-
-    function calculateTotalPerPerson(){
-        const billAmount = parseFloat(bill)
-        const numPeople = parseFloat(people)
-
-        if(!billAmount || !numPeople || numPeople === 0){
-            return 0
-        }
-
-        const tipAmount = billAmount * (tipPercentage / 100);
-        const totalAmount = billAmount + tipAmount ;
-
-        const totalPerPerson = totalAmount / numPeople
-
-
-        return totalPerPerson
-
-
-    }
-
-    const tipPerPerson = calculateTipPerPerson();
-    const totalPerPerson = calculateTotalPerPerson();
+    const tipPercentage = selectedTip ?? (parseFloat(custom) || 0)
+    const { tipPerPerson, totalPerPerson } = splitBill(bill, people, tipPercentage)
     
     return (
         <div className="bg-white w-full rounded-t-2xl py-6 px-6 mt-5 md:flex md:gap-4 md:max-w-full md:w-[900px] md:rounded-b-2xl">
@@ -71,11 +50,15 @@ export default function Main(){
                 </form>
                 <h2 className="text-grey-500 font-display">Select Tip %</h2>
                 <div className='grid grid-cols-2 gap-3 mt-5 md:grid-cols-3'>
-                    <Button  onClick={() => handleTipClick(5)} isSelected={selectedTip === 5}>5%</Button>
-                    <Button  onClick={() => handleTipClick(10)} isSelected={selectedTip === 10}>10%</Button>
-                    <Button  onClick={() => handleTipClick(15)} isSelected={selectedTip === 15}>15%</Button>
-                    <Button  onClick={() => handleTipClick(25)} isSelected={selectedTip === 25}>25%</Button>
-                    <Button  onClick={() => handleTipClick(50)} isSelected={selectedTip === 50}>50%</Button>
+                    {presets.map(percentage => (
+                        <Button
+                            key={percentage}
+                            onClick={() => handleTipClick(percentage)}
+                            isSelected={selectedTip === percentage}
+                        >
+                            {percentage}%
+                        </Button>
+                    ))}
                     <Input
                     type='text'
                     placeholder='Custom'
@@ -83,9 +66,7 @@ export default function Main(){
                     className='bg-grey-200 rounded-md text-green-900 text-right px-6 py-3 '
                     onChange={
                         (e) => {
-                        const customValue = parseFloat(e.target.value) || 0 ;
                         setCustom(e.target.value)
-                        setTipPercentage(customValue)
                         setSelectedTip(null)
                     }}
                     />
@@ -130,7 +111,6 @@ export default function Main(){
                 onClick={() => {
                     setBill('')
                     setPeople('')
-                    setTipPercentage(0)
                     setSelectedTip(null)
                     setCustom('')
                 }}
